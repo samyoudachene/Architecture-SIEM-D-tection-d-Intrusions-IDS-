@@ -28,3 +28,15 @@ Afin d'assurer une visibilité en temps réel sur les tentatives d'intrusion, le
 ┌─────────────────────────────────────────┐
 │   Moteur SIEM/IDS (siem_engine.py)     │ ──> [ Alertes Corrélation SOC ]
 └─────────────────────────────────────────┘
+
+🧪 Démo de la Détection de Rafale d'Attaques (PoC)
+Exécution d'un script de test simulant une attaque automatisée (4 requêtes malveillantes sous la barre des 10 secondes) :
+
+1..4 | ForEach-Object { curl.exe -s "[http://127.0.0.1:8080/?q=](http://127.0.0.1:8080/?q=)<script>alert($_)</script>" }
+
+Sortie de la console du SIEM (siem_engine.py) :
+
+[🚨 SIEM CORRELATION ALERT - ATTACK BURST / SCAN DETECTED]
+ └── IP Source  : 127.0.0.1
+ └── Motif      : 4 attaques bloquées en 10s
+ └── Recommandation : Bannir l'IP au niveau du pare-feu hôte
